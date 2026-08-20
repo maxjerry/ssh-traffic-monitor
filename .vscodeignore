@@ -1,8 +1,12 @@
 .vscode/**
 .vscode-test/**
-src/**
+.git/**
+.github/**
 .gitignore
-tsconfig.json
+src/**
+node_modules/**
 **/*.map
 **/*.ts
-node_modules/**
+tsconfig.json
+**/*.vsix
+**/.DS_Store

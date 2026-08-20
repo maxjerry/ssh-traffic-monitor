@@ -4,12 +4,24 @@
   "description": "Status bar and live bandwidth graph for Remote SSH upload/download traffic.",
   "version": "0.1.0",
   "publisher": "maxjerry0107",
+  "author": {
+    "name": "Max Lee",
+    "email": "maxjerry0107@gmail.com"
+  },
   "license": "MIT",
   "icon": "resources/icon.png",
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
+  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/maxjerry/ssh-traffic-monitor"
+    "url": "https://github.com/maxjerry/ssh-traffic-monitor.git"
   },
+  "bugs": {
+    "url": "https://github.com/maxjerry/ssh-traffic-monitor/issues"
+  },
+  "homepage": "https://github.com/maxjerry/ssh-traffic-monitor#readme",
   "engines": {
     "vscode": "^1.85.0"
   },
@@ -78,11 +90,15 @@
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
-    "package": "npx @vscode/vsce package"
+    "package": "vsce package",
+    "publish:vsce": "vsce publish",
+    "publish:ovsx": "ovsx publish"
   },
   "devDependencies": {
     "@types/node": "^20.19.0",
     "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.6.0",
+    "ovsx": "^0.10.6",
     "typescript": "^5.8.3"
   }
 }
