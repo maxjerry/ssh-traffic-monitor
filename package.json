@@ -1,0 +1,88 @@
+{
+  "name": "ssh-traffic-monitor",
+  "displayName": "SSH Traffic Monitor",
+  "description": "Status bar and live bandwidth graph for Remote SSH upload/download traffic.",
+  "version": "0.1.0",
+  "publisher": "maxjerry0107",
+  "license": "MIT",
+  "icon": "resources/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/maxjerry/ssh-traffic-monitor"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "ssh",
+    "remote",
+    "traffic",
+    "bandwidth",
+    "monitor"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "sshTrafficMonitor.show",
+        "title": "Show Traffic Graph",
+        "category": "SSH Traffic Monitor",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "sshTrafficMonitor.toggle",
+        "title": "Toggle Status Bar",
+        "category": "SSH Traffic Monitor"
+      }
+    ],
+    "configuration": {
+      "title": "SSH Traffic Monitor",
+      "properties": {
+        "sshTrafficMonitor.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show SSH traffic monitoring in the status bar."
+        },
+        "sshTrafficMonitor.pollIntervalMs": {
+          "type": "number",
+          "default": 1000,
+          "minimum": 250,
+          "maximum": 10000,
+          "description": "How often to sample SSH traffic, in milliseconds."
+        },
+        "sshTrafficMonitor.historyPoints": {
+          "type": "number",
+          "default": 60,
+          "minimum": 15,
+          "maximum": 300,
+          "description": "Number of samples to keep in the bandwidth graph."
+        },
+        "sshTrafficMonitor.previewSampleData": {
+          "type": "boolean",
+          "default": false,
+          "description": "Feed the graph with sample data when no SSH session is detected. Useful for previewing the UI."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.8.3"
+  }
+}
